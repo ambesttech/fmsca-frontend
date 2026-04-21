@@ -1,7 +1,9 @@
 import type { TripPlanResponse } from "./types";
 
+const API_BASE_URL = "https://fmsca-backend.vercel.app";
+
 export async function planTrip(body: Record<string, unknown>): Promise<TripPlanResponse> {
-  const res = await fetch("/api/plan/", {
+  const res = await fetch(`${API_BASE_URL}/api/plan/`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
